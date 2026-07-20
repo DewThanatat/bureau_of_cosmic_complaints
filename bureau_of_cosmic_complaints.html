@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สำนักงานรับเรื่องร้องเรียนจักรวาล · เครื่องปลายทาง ๐๓</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ═══ TOKENS ═══════════════════════════════════════════
+     thesis: warm amber = the bureaucracy (human, mundane, pathetic)
+             cold cyan  = the universe (vast, indifferent, exact)
+     the machine sits between them and always sides with paperwork. */
+  :root{
+    --void:#03050c;
+    --chassis:#15171d;
+    --chassis-hi:#262a33;
+    --edge:#2e333e;
+    --screen:#070a06;
+
+    --amber:#ffab2e;
+    --amber-mid:#c67f1c;
+    --amber-dim:#6d4a13;
+
+    --cos:#56e0e0;
+    --cos-mid:#2a8f95;
+    --cos-dim:#15464d;
+
+    --paper:#e9e0c9;
+    --ink:#3a332b;
+    --ink-soft:#7d7566;
+    --stamp:#c4302b;
+
+    --f:'IBM Plex Mono','IBM Plex Sans Thai',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--void)}
+  body{
+    font-family:var(--f);color:var(--amber);
+    min-height:100vh;padding:26px 16px 60px;
+    display:flex;flex-direction:column;align-items:center;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  #void{position:fixed;inset:0;z-index:-2;display:block}
+  #neb{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(ellipse 55% 45% at 18% 22%, #8b6df018 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 82% 72%, #56e0e014 0%, transparent 60%),
+      radial-gradient(ellipse 80% 50% at 50% 108%, #ffab2e10 0%, transparent 60%);
+  }
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  button:focus-visible,textarea:focus-visible{outline:2px solid var(--cos);outline-offset:2px}
+
+  /* ═══ MACHINE ══════════════════════════════════════════ */
+  .machine{
+    width:100%;max-width:700px;position:relative;
+    background:linear-gradient(180deg,var(--chassis-hi) 0%,var(--chassis) 7%,#0d0f14 100%);
+    border-radius:16px 16px 5px 5px;border:1px solid var(--edge);
+    padding:16px;
+    box-shadow:0 50px 110px -18px #000, 0 0 90px -30px var(--cos-dim),
+               inset 0 1px 0 #3d4351, inset 0 -2px 24px #000;
+  }
+  .machine::before,.machine::after{
+    content:'';position:absolute;top:15px;width:7px;height:7px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#5a6172,#1b1e26);box-shadow:inset 0 0 0 1px #0007;
+  }
+  .machine::before{left:15px} .machine::after{right:15px}
+
+  /* ═══ BEZEL ════════════════════════════════════════════ */
+  .bezel{display:flex;gap:14px;align-items:center;padding:6px 24px 15px;border-bottom:1px solid var(--edge)}
+  .orrery{width:60px;height:60px;flex:none}
+  .r1{transform-origin:50px 50px;animation:sp 26s linear infinite}
+  .r2{transform-origin:50px 50px;animation:sp 17s linear infinite reverse}
+  .r3{transform-origin:50px 50px;animation:sp 41s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .titles{flex:1;min-width:0}
+  .agency{font-size:15.5px;font-weight:700;color:var(--amber);line-height:1.35}
+  .ministry{font-size:9px;letter-spacing:1.7px;color:var(--amber-dim);text-transform:uppercase;margin-top:4px}
+  .lamps{display:flex;gap:7px;flex:none}
+  .lamp{width:9px;height:9px;border-radius:50%;background:#2a2f1c;box-shadow:inset 0 1px 2px #000;transition:.12s}
+  .lamp.on{background:#ffd98a;box-shadow:0 0 10px var(--amber)}
+  .lamp.cos{background:#bdfaf8;box-shadow:0 0 10px var(--cos)}
+
+  /* ═══ CRT ══════════════════════════════════════════════ */
+  .crt{
+    position:relative;margin-top:16px;border-radius:9px;overflow:hidden;
+    background:radial-gradient(ellipse 125% 105% at 50% 50%,#151004 0%,var(--screen) 80%);
+    box-shadow:inset 0 0 0 1px #000, inset 0 0 46px #000d, 0 0 0 6px #0c0e12, 0 0 0 7px #343a45;
+    min-height:330px;padding:18px;
+    text-shadow:0 0 8px rgba(255,171,46,.32);
+  }
+  .crt::after{
+    content:'';position:absolute;inset:0;pointer-events:none;z-index:6;
+    background:repeating-linear-gradient(180deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px);
+    animation:flick 6s steps(2) infinite;
+  }
+  @keyframes flick{0%,97%{opacity:.72}98%{opacity:.5}99%{opacity:.85}}
+  .scr-head{
+    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    font-size:9px;letter-spacing:1.3px;color:var(--amber-dim);
+    border-bottom:1px dashed var(--amber-dim);padding-bottom:8px;margin-bottom:15px;
+  }
+  .scr-head .cx{color:var(--cos-mid);text-shadow:0 0 8px rgba(86,224,224,.3)}
+  .blink{animation:bl 1.05s steps(1) infinite}
+  @keyframes bl{50%{opacity:0}}
+
+  /* ═══ INPUT ════════════════════════════════════════════ */
+  .q{color:var(--amber-mid);font-size:11px;letter-spacing:.6px;display:block;margin-bottom:11px}
+  textarea{
+    width:100%;height:88px;resize:none;margin:2px 0 12px;
+    background:#0000;border:1px solid var(--amber-dim);border-radius:4px;color:var(--amber);
+    font-family:var(--f);font-size:14px;line-height:1.6;padding:10px 12px;
+    text-shadow:0 0 8px rgba(255,171,46,.32);
+  }
+  textarea::placeholder{color:var(--amber-dim)}
+  textarea:focus{border-color:var(--amber-mid);background:#ffab2e08}
+  .row{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--amber-mid);border-radius:4px;padding:9px 21px;
+    font-size:12.5px;font-weight:600;letter-spacing:.5px;color:var(--amber);
+    background:linear-gradient(180deg,#ffab2e1f,#ffab2e08);transition:.14s;
+  }
+  .btn:hover:not(:disabled){background:var(--amber);color:#120d02;text-shadow:none;box-shadow:0 0 26px #ffab2e55}
+  .btn:disabled{opacity:.3;cursor:not-allowed}
+  .hint{font-size:10px;color:var(--amber-dim)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}
+  .chip{border:1px dashed var(--amber-dim);border-radius:20px;padding:5px 11px;font-size:11px;color:var(--amber-mid);transition:.14s}
+  .chip:hover{border-style:solid;color:var(--amber);border-color:var(--amber-mid)}
+
+  /* ═══ ROUTING GRAPH — the signature ════════════════════ */
+  .graph{width:100%;height:auto;display:block;margin:2px 0 4px}
+  .gnode circle{fill:#060a0c;stroke:var(--cos-dim);stroke-width:1.2;transition:.3s}
+  .gnode text{fill:var(--cos-dim);font-size:7.5px;letter-spacing:.3px;transition:.3s}
+  .gnode.live circle{stroke:var(--cos);fill:#0b2226;filter:url(#glow)}
+  .gnode.live text{fill:var(--cos)}
+  .gnode.hit circle{stroke:var(--amber);fill:#2a1a04}
+  .gnode.hit text{fill:var(--amber)}
+  .gbg{stroke:#16242e;stroke-width:.8;fill:none}
+  .gpath{stroke:var(--cos);stroke-width:1.6;fill:none;filter:url(#glow);stroke-linecap:round;stroke-linejoin:round}
+  .pkt{fill:#eafffe;filter:url(#glow)}
+  .glabel{fill:var(--cos-mid);font-size:8px;letter-spacing:1.6px}
+  .stat-line{font-size:11px;line-height:1.7;color:var(--amber-mid);min-height:19px;margin-top:4px}
+  .stat-line b{color:var(--cos);font-weight:500;text-shadow:0 0 9px rgba(86,224,224,.4)}
+
+  /* ═══ SLOT ═════════════════════════════════════════════ */
+  .slot-wrap{padding:19px 24px 5px}
+  .slot-lbl{display:flex;justify-content:space-between;font-size:8px;letter-spacing:1.9px;color:#4c525f;margin-bottom:7px}
+  .snd{font-size:8px;letter-spacing:1.6px;color:#4c525f;padding:2px 7px;border:1px solid #2b3039;border-radius:3px;transition:.14s}
+  .snd:hover{color:var(--cos-mid);border-color:var(--cos-dim)}
+  .slot{
+    height:14px;border-radius:3px;position:relative;
+    background:linear-gradient(180deg,#000 0%,#05070a 55%,#333945 100%);
+    box-shadow:inset 0 3px 8px #000, 0 1px 0 #464d5c;
+  }
+  .slot.hot::before{
+    content:'';position:absolute;inset:-1px 0 auto;height:2px;
+    background:var(--amber);box-shadow:0 0 16px 3px var(--amber);animation:bl .28s steps(1) infinite;
+  }
+
+  /* ═══ SLIP ═════════════════════════════════════════════ */
+  .out{width:100%;max-width:700px;display:flex;justify-content:center;perspective:1000px}
+  .col{display:flex;flex-direction:column;align-items:center}
+  .slip{
+    width:min(370px,92%);margin-top:-2px;position:relative;
+    background:var(--paper);color:var(--ink);padding:22px 20px 58px;
+    font-size:11.5px;line-height:1.65;transform-origin:top center;
+    box-shadow:0 30px 60px -12px #000d, inset 0 0 60px #b8ad8e35;
+    animation:feed .45s cubic-bezier(.3,1.2,.5,1);
+  }
+  @keyframes feed{from{transform:rotateX(-72deg);opacity:.15}to{transform:none;opacity:1}}
+  .slip::before{
+    content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.45;z-index:0;
+    background:
+      radial-gradient(ellipse at 50% 0%,#0000 60%,#a4977230 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+  }
+  .slip > *{position:relative;z-index:1}
+  .tear{
+    width:min(370px,92%);height:8px;margin-top:-1px;
+    background:conic-gradient(from -45deg at 50% 100%,var(--paper) 0 90deg,#0000 0) 0 0/16px 8px repeat-x;
+    filter:drop-shadow(0 14px 16px #000a);
+  }
+  .ln{white-space:pre-wrap;word-break:break-word}
+  .rule{border-top:1px dashed #a3987c;margin:9px 0;height:0}
+  .k{color:var(--ink-soft);letter-spacing:.3px}
+  .slip h1{font-size:12.5px;font-weight:700;text-align:center;line-height:1.4}
+  .sub{font-size:7.5px;text-align:center;letter-spacing:2.3px;color:var(--ink-soft);margin-top:3px}
+  .quote{font-style:italic;padding-left:9px;border-left:2px solid #a3987c}
+  .big{font-weight:600}
+  .cur::after{content:'▊';opacity:.65;animation:bl .5s steps(1) infinite}
+
+  .stampbox{position:absolute;right:10px;bottom:9px;pointer-events:none;z-index:2}
+  .stamp{
+    border:3px double var(--stamp);color:var(--stamp);padding:6px 14px 5px;border-radius:3px;
+    font-size:17px;font-weight:700;letter-spacing:2px;text-align:center;mix-blend-mode:multiply;
+    transform:rotate(-11deg) scale(3);opacity:0;
+    animation:slam .34s cubic-bezier(.2,1.6,.4,1) forwards;
+  }
+  .stamp small{display:block;font-size:6.5px;letter-spacing:1.3px;font-weight:500;margin-top:2px}
+  @keyframes slam{60%{opacity:.5}to{transform:rotate(-11deg) scale(1);opacity:.9}}
+  .shake{animation:sh .17s 2}
+  @keyframes sh{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+
+  /* ═══ TELEMETRY ════════════════════════════════════════ */
+  .tel{
+    width:100%;max-width:700px;margin-top:32px;border-top:1px solid #1c2029;padding-top:13px;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px 18px;
+    font-size:8.5px;letter-spacing:1.1px;color:#464c58;
+  }
+  .tel div{display:flex;flex-direction:column;gap:3px}
+  .tel b{font-size:11.5px;font-weight:500;letter-spacing:.4px;color:var(--cos-mid)}
+  .tel b.warm{color:var(--amber-mid)}
+
+  /* ═══ RECORD · QUOTA · APPEAL ══════════════════════════ */
+  .today{
+    border:1px dashed var(--cos-dim);border-left:2px solid var(--cos-mid);border-radius:3px;
+    padding:7px 10px;margin:0 0 12px;font-size:10.5px;line-height:1.55;color:var(--cos-mid);
+    background:#56e0e00a;
+  }
+  .today b{
+    display:block;font-size:7.5px;letter-spacing:1.9px;color:var(--amber-dim);
+    font-weight:400;margin-bottom:3px;
+  }
+  .rank{font-size:8.5px;letter-spacing:1px;color:var(--cos-mid);margin-top:4px}
+  .rank.hot{color:var(--stamp);text-shadow:0 0 10px #c4302b55}
+  .quota{display:flex;gap:4px}
+  .qd{width:7px;height:7px;border-radius:1px;background:var(--amber);box-shadow:0 0 6px #ffab2e88}
+  .qd.spent{background:#2a2f1c;box-shadow:none}
+  .disc{font-size:9px;color:var(--amber-dim);line-height:1.55;margin:-6px 0 13px}
+  .appeal{border-color:var(--cos-mid);color:var(--cos);background:linear-gradient(180deg,#56e0e01f,#56e0e008)}
+  .appeal:hover:not(:disabled){background:var(--cos);color:#04191a;box-shadow:0 0 26px #56e0e055}
+  .odds{font-size:10px;color:var(--cos-mid);margin-top:11px;line-height:1.7}
+  .odds s{color:var(--amber-dim);text-decoration:line-through;opacity:.65}
+  .fpanel{font-size:11px}
+  .frow{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dotted var(--amber-dim)}
+  .frow b{color:var(--cos);font-weight:500;text-align:right}
+  .flog{max-height:104px;overflow-y:auto;margin:11px 0 14px;padding-right:6px}
+  .flog::-webkit-scrollbar{width:4px}
+  .flog::-webkit-scrollbar-thumb{background:var(--amber-dim);border-radius:2px}
+  .fe{font-size:10px;color:var(--amber-mid);padding:3px 0;display:flex;gap:8px;align-items:baseline}
+  .fe i{color:var(--amber-dim);font-style:normal;flex:none;width:38px}
+  .fe s{text-decoration:none;flex:none;color:var(--stamp)}
+  .fe s.ok{color:#3fa050}
+  #tip{position:fixed;z-index:9;pointer-events:none;opacity:0;transition:opacity .18s;
+    background:#03050cf0;border:1px solid var(--amber-dim);border-radius:4px;padding:7px 10px;
+    font-size:10.5px;color:var(--amber);max-width:250px;line-height:1.5;box-shadow:0 8px 30px #000c}
+  #tip b{display:block;font-size:7.5px;letter-spacing:1.3px;color:var(--amber-dim);font-weight:400;margin-bottom:3px}
+  .stamp.ok{border-color:#2e8b3d;color:#2e8b3d}
+
+  @media(max-width:600px){
+    .crt{padding:13px;min-height:300px}
+    .bezel{padding:2px 2px 13px;gap:11px}
+    .agency{font-size:12.5px} .ministry{font-size:8px;letter-spacing:1.2px}
+    .orrery{width:46px;height:46px}
+    .slot-wrap{padding:16px 4px 5px}
+    .slip{font-size:10.5px;padding:18px 15px 50px}
+    .stampbox{bottom:7px;right:3px} .stamp{font-size:15px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::after,*::before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .stamp{opacity:.9;transform:rotate(-11deg)}
+  }
+</style>
+</head>
+<body>
+<canvas id="void"></canvas><div id="neb"></div><div id="tip"></div>
+
+<div class="machine">
+  <div class="bezel">
+    <svg class="orrery" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <path id="arc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/>
+        <filter id="og" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <circle cx="50" cy="50" r="48.5" fill="none" stroke="#c67f1c" stroke-width="1.4"/>
+      <circle cx="50" cy="50" r="44.5" fill="none" stroke="#6d4a13" stroke-width=".5"/>
+      <text font-size="7" font-family="IBM Plex Mono" letter-spacing="1.15" fill="#c67f1c">
+        <textPath href="#arc" startOffset="25%" text-anchor="middle">BUREAU OF COSMIC COMPLAINTS</textPath>
+      </text>
+      <g filter="url(#og)">
+        <g class="r1"><ellipse cx="50" cy="50" rx="30" ry="11" fill="none" stroke="#2a8f95" stroke-width=".9"/><circle cx="80" cy="50" r="2.2" fill="#56e0e0"/></g>
+        <g class="r2"><ellipse cx="50" cy="50" rx="22" ry="8" fill="none" stroke="#2a8f95" stroke-width=".9" transform="rotate(58 50 50)"/><circle cx="61.6" cy="68.6" r="1.7" fill="#56e0e0"/></g>
+        <g class="r3"><ellipse cx="50" cy="50" rx="35" ry="6" fill="none" stroke="#6d4a13" stroke-width=".8" transform="rotate(-24 50 50)"/><circle cx="82" cy="35.8" r="1.5" fill="#ffab2e"/></g>
+      </g>
+      <circle cx="50" cy="50" r="4" fill="#ffab2e" filter="url(#og)"/>
+    </svg>
+    <div class="titles">
+      <div class="agency">สำนักงานรับเรื่องร้องเรียนจักรวาล</div>
+      <div class="ministry">กระทรวงความเป็นจริง · แบบฟอร์ม ๗๗-ก</div>
+      <div class="rank" id="rank">สถานะผู้ยื่น: ประชาชนทั่วไป</div>
+    </div>
+    <div class="lamps" id="lamps"><i class="lamp on"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i></div>
+  </div>
+
+  <div class="crt">
+    <div class="scr-head">
+      <span>เครื่องปลายทาง ๐๓ · ออนไลน์</span>
+      <span class="cx">REALITY BUILD ๑๓.๘B-r๔ · จักรวาลที่ ๑</span>
+      <span id="clock">--:--:--</span>
+    </div>
+    <div id="screen"></div>
+  </div>
+
+  <div class="slot-wrap">
+    <div class="slot-lbl">
+      <span>ช่องรับเอกสาร · DOC-OUT</span>
+      <span style="display:flex;gap:6px">
+        <button class="snd" id="fileBtn">แฟ้มประวัติ</button>
+        <button class="snd" id="sndBtn">เสียง: ปิด</button>
+      </span>
+    </div>
+    <div class="slot" id="slot"></div>
+  </div>
+</div>
+
+<div class="out"><div class="col" id="out"></div></div>
+
+<div class="tel">
+  <div><span>คำร้องค้างพิจารณาทั่วจักรวาล</span><b id="tPend">๘,๔๐๒,๙๙๑,๗๗๓</b></div>
+  <div><span>ความเสถียรของความเป็นจริง</span><b id="tReal">๙๙.๙๙๘๒%</b></div>
+  <div><span>เจ้าหน้าที่ปฏิบัติงาน</span><b class="warm" id="tStaff">๐</b></div>
+  <div><span>อัตราการอนุมัติสะสม</span><b class="warm">๐.๐๐๐๐%</b></div>
+  <div><span>ดาวในความว่างเปล่า</span><b id="tVoid">๐</b></div>
+</div>
+
+<script>
+/* ══════════ util ══════════ */
+const $=s=>document.querySelector(s);
+const TH='๐๑๒๓๔๕๖๗๘๙';
+const th=s=>String(s).replace(/[0-9]/g,d=>TH[d]);
+const pick=a=>a[Math.random()*a.length|0];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ══════════ the void ══════════
+   every star is a complaint somebody filed. hover one to read a stranger's. */
+let addStar;
+(function(){
+  const c=$('#void'), x=c.getContext('2d'), tip=$('#tip');
+  let W,H,mx=0,my=0,cx=-999,cy=-999;
+  const stars=[];
+  const rs=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;
+    c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'};
+  rs(); addEventListener('resize',rs);
+  for(let i=0;i<200;i++){
+    const d=Math.random();
+    stars.push({x:Math.random(),y:Math.random(),z:.25+d*.75,r:(.4+d*1.1),
+      c:d>.86?'#8b6df0':(d>.6?'#56e0e0':'#7f93a8'),p:Math.random()*6.28});
+  }
+  addStar=(txt,mine)=>stars.push({x:Math.random(),y:Math.random(),z:1,r:mine?2.2:1.4,
+    c:mine?'#ffab2e':'#c67f1c',p:Math.random()*6.28,txt,mine});
+  addEventListener('pointermove',e=>{
+    mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; cx=e.clientX; cy=e.clientY;
+  });
+  let t=0;
+  (function loop(){
+    t+=RM?0:.006; x.clearRect(0,0,W,H);
+    let near=null,nd=1e9;
+    for(const s of stars){
+      const sx=((s.x + t*.008*s.z - mx*.02*s.z)%1+1)%1*innerWidth;
+      const sy=((s.y + t*.002*s.z - my*.02*s.z)%1+1)%1*innerHeight;
+      const tw=.55+.45*Math.sin(t*3+s.p);
+      x.globalAlpha=(s.txt?(s.mine?.92:.6):.16+s.z*.5)*tw;
+      x.fillStyle=s.c; x.beginPath();
+      x.arc(sx*devicePixelRatio,sy*devicePixelRatio,s.r*s.z*devicePixelRatio,0,6.283); x.fill();
+      if(s.txt){
+        x.globalAlpha=.13*tw; x.beginPath();
+        x.arc(sx*devicePixelRatio,sy*devicePixelRatio,7*devicePixelRatio,0,6.283); x.fill();
+        const d=Math.hypot(sx-cx,sy-cy); if(d<20&&d<nd){nd=d;near=s}
+      }
+    }
+    x.globalAlpha=1;
+    if(near){
+      tip.innerHTML='<b>คำร้องที่เคยยื่นต่อจักรวาล</b>'+esc(near.txt);
+      tip.style.opacity=1;
+      tip.style.left=Math.min(cx+15,innerWidth-262)+'px';
+      tip.style.top=Math.min(cy+15,innerHeight-70)+'px';
+    } else tip.style.opacity=0;
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ══════════ the permanent record ══════════
+   the bureau keeps a file on you. it will be used against you. */
+const DAYS=[
+ {n:'ระบบสารบรรณขัดข้อง', d:'คำร้องทุกฉบับถูกบังคับส่งผ่านแผนกที่ไม่มีอยู่จริง', force:6,
+  p:'วันนี้ระบบสารบรรณของสำนักงานขัดข้อง คำร้องทุกฉบับถูกส่งผ่านแผนกที่ไม่มีอยู่จริงโดยอัตโนมัติ ให้อ้างถึงข้อเท็จจริงนี้อย่างเป็นทางการราวกับเป็นเรื่องปกติ'},
+ {n:'เจ้าหน้าที่อาวุโสมาตรวจงาน', d:'คำวินิจฉัยยาวและเคร่งขรึมกว่าปกติ · โอกาสอนุมัติลดครึ่ง', odds:.5,
+  p:'วันนี้มีเจ้าหน้าที่อาวุโสมาตรวจงาน ให้เขียนคำวินิจฉัยยาว ๕-๖ ประโยค เคร่งขรึมและอ้างระเบียบถี่กว่าปกติมาก'},
+ {n:'วันหยุดราชการของจักรวาลคู่ขนาน', d:'ผู้รักษาการเซ็นผ่านง่าย · โอกาสอนุมัติ ๒ เท่า', odds:2,
+  p:'วันนี้เจ้าหน้าที่ประจำลาหยุด ผู้รักษาการไม่ค่อยเข้าใจงาน ให้เขียนราวกับไม่แน่ใจในสิ่งที่ตัวเองกำลังทำ'},
+ {n:'การตรวจสอบภายใน', d:'เจ้าหน้าที่สุภาพผิดปกติ ขอโทษบ่อย แต่ยังปฏิเสธเหมือนเดิม',
+  p:'วันนี้มีการตรวจสอบภายใน ให้เจ้าหน้าที่สุภาพผิดปกติ ขอโทษบ่อยผิดปกติ แต่ผลยังคงเหมือนเดิมทุกประการ'},
+ {n:'ไฟฟ้าดับบางส่วน', d:'โควต้าลดเหลือ ๓ เรื่อง เพื่อประหยัดพลังงาน', q:3,
+  p:'วันนี้ไฟฟ้าของสำนักงานดับบางส่วน ให้อ้างถึงข้อจำกัดด้านพลังงานเป็นเหตุผลประกอบในคำวินิจฉัย'},
+ {n:'เจ้าหน้าที่ลาพร้อมกันทั้งแผนก', d:'คำวินิจฉัยสั้น ห้วน ไม่มีใครอธิบาย',
+  p:'วันนี้เจ้าหน้าที่ลาพร้อมกันทั้งแผนก ให้เขียนคำวินิจฉัยสั้นมาก เพียง ๑ ประโยคห้วนๆ ไม่อธิบายอะไรเลย'},
+ {n:'วันครบรอบการก่อตั้งสำนักงาน', d:'เจ้าหน้าที่อารมณ์ดี ประชดหนักกว่าเดิม · โควต้า ๙ เรื่อง', q:9,
+  p:'วันนี้เป็นวันครบรอบการก่อตั้งสำนักงาน เจ้าหน้าที่อารมณ์ดีผิดปกติ ให้ประชดประชันหนักกว่าเดิม และอาจอวยพรผู้ยื่นด้วยถ้อยคำที่ไม่น่าอวยพร'},
+ {n:'ระบบเวลาขัดข้อง', d:'คำวินิจฉัยจะอ้างถึงอดีตและอนาคตอย่างสับสน',
+  p:'วันนี้ระบบเวลาของสำนักงานขัดข้อง ให้คำวินิจฉัยอ้างถึงเหตุการณ์ในอนาคตและอดีตปะปนกัน ราวกับเจ้าหน้าที่ไม่แน่ใจว่าตอนนี้คือเมื่อไหร่'}];
+const dayOf=()=>{const d=todayRaw();let h=0;for(let i=0;i<d.length;i++)h=(h*31+d.charCodeAt(i))|0;
+  return DAYS[Math.abs(h)%DAYS.length]};
+const todayRaw=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const DAY=dayOf();
+const QUOTA=DAY.q||6;
+const RANKS=[[0,'ประชาชนทั่วไป'],[3,'ผู้ยื่นคำร้องประจำ'],[8,'บุคคลที่ต้องจับตา'],
+  [16,'ภัยคุกคามต่อความสงบเรียบร้อย ระดับ ๓'],[30,'ศัตรูของความเป็นระเบียบแห่งจักรวาล'],
+  [60,'[ข้อมูลส่วนนี้ถูกปิดผนึก]']];
+const rankOf=n=>{let r=RANKS[0][1];for(const[t,l]of RANKS)if(n>=t)r=l;return r};
+const today=todayRaw;
+const chance=lv=>Math.min((.02+.03*lv)*(DAY.odds||1),.35);
+
+let FILE={n:0,rej:0,ok:0,log:[],quota:{d:'',used:0},born:Date.now()};
+let VOID={stars:[],total:0};
+let appealLvl=0, lastText='', lastVerdict='', lastSlip=null;
+
+async function loadAll(){
+  try{const r=await window.storage.get('file'); if(r&&r.value)Object.assign(FILE,JSON.parse(r.value))}catch(e){}
+  try{const r=await window.storage.get('void:recent',true); if(r&&r.value)Object.assign(VOID,JSON.parse(r.value))}catch(e){}
+  if(!Array.isArray(FILE.log))FILE.log=[];
+  if(!FILE.quota||FILE.quota.d!==today())FILE.quota={d:today(),used:0};
+  (VOID.stars||[]).slice(-90).forEach(v=>addStar(v.t,false));
+  paint(); inputView();
+}
+const saveFile=async()=>{try{await window.storage.set('file',JSON.stringify(FILE))}catch(e){}};
+const saveVoid=async()=>{try{await window.storage.set('void:recent',JSON.stringify(VOID),true)}catch(e){}};
+const qLeft=()=>{if(FILE.quota.d!==today())FILE.quota={d:today(),used:0};return QUOTA-FILE.quota.used};
+function paint(){
+  const r=$('#rank');
+  r.textContent='สถานะผู้ยื่น: '+rankOf(FILE.n);
+  r.className='rank'+(FILE.n>=16?' hot':'');
+  $('#tVoid').textContent=th(String(VOID.total||0));
+}
+
+/* ══════════ clock + telemetry ══════════ */
+let pend=8402991773;
+setInterval(()=>{
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  $('#clock').innerHTML=th(`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`)+' น.<span class="blink">_</span>';
+  pend+=Math.random()*40|0; $('#tPend').textContent=th(pend.toLocaleString('en-US'));
+  $('#tReal').textContent=th((99.9982-Math.random()*.0007).toFixed(4))+'%';
+},1000);
+
+/* ══════════ synth ══════════ */
+let sndOn=false, ac=null, drone=null;
+const AC=()=>ac||(ac=new (window.AudioContext||window.webkitAudioContext)());
+function tone(f,d,type='square',v=.03,slide){
+  if(!sndOn)return;
+  try{const c=AC(),o=c.createOscillator(),g=c.createGain();
+    o.type=type;o.frequency.setValueAtTime(f,c.currentTime);
+    if(slide)o.frequency.exponentialRampToValueAtTime(slide,c.currentTime+d);
+    g.gain.setValueAtTime(v,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);
+    o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d+.02);}catch(e){}
+}
+function startDrone(){
+  if(drone||!sndOn)return;
+  try{const c=AC(),g=c.createGain();g.gain.value=.014;g.connect(c.destination);
+    drone=[55,55.4,110.2].map(f=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;o.connect(g);o.start();return o});
+  }catch(e){}
+}
+$('#sndBtn').onclick=()=>{
+  sndOn=!sndOn; $('#sndBtn').textContent='เสียง: '+(sndOn?'เปิด':'ปิด');
+  if(sndOn){startDrone();tone(880,.05)} else if(drone){drone.forEach(o=>{try{o.stop()}catch(e){}});drone=null}
+};
+
+/* ══════════ content ══════════ */
+const SAMPLES=['ทำไมถุงเท้าถึงหายไปข้างเดียวเสมอ','ทำไมวันจันทร์ถึงมาถึงเร็วกว่าวันศุกร์','ขอให้เวลาเดินถอยหลังได้บ้าง',
+  'ขอยกเลิกแรงโน้มถ่วงชั่วคราว ๑ ชั่วโมง','ทำไมของที่หาไม่เจอ อยู่ที่เดิมตลอด','ขอเพิ่มวันเสาร์เป็น ๒ วัน'];
+
+/* graph nodes — the model must route through these exact names */
+const N=[
+  {k:'รับเรื่อง',           c:'นบ.๐๑', x:38,  y:120},
+  {k:'ตรวจสอบสิทธิ์',       c:'ตส.๐๒', x:152, y:48},
+  {k:'ฟิสิกส์ย้อนหลัง',      c:'ฟส.๐๓', x:163, y:196},
+  {k:'เอนโทรปี',            c:'อธ.๐๔', x:278, y:108},
+  {k:'กฎแห่งกรรม',          c:'กร.๐๕', x:292, y:214},
+  {k:'เวลาและความเสียใจ',   c:'วล.๐๖', x:404, y:48},
+  {k:'แผนกที่ไม่มีอยู่จริง',  c:'∅.๐๗',  x:398, y:158},
+  {k:'ใต้ดินชั้น -๗',        c:'ใต้.๐๘', x:508, y:212},
+  {k:'ปฏิเสธ',             c:'ปฏ.๐๙', x:582, y:120}
+];
+const BG=[[0,1],[0,2],[1,3],[2,3],[2,4],[3,5],[3,6],[4,6],[4,7],[5,8],[6,8],[7,8],[1,6],[5,6],[3,4],[6,7]];
+const PICKABLE=N.slice(1,8).map(n=>n.k);
+
+const STEPS=['กำลังแปลงคำร้องให้เป็นรูปแบบราชการ ๗๗-ก','กำลังตรวจสอบว่าท่านมีสิทธิ์บ่นเรื่องนี้หรือไม่',
+  'กำลังส่งต่อไปยังแผนกที่ไม่มีอยู่จริง','กำลังรอลายเซ็นจากเจ้าหน้าที่ที่เกษียณไปแล้ว ๔๐ ปี',
+  'กำลังคำนวณค่าธรรมเนียมทางจิตวิญญาณ','กำลังปรึกษาจักรวาลคู่ขนานหมายเลข ๑๗',
+  'กำลังตรวจสอบว่าท่านมีตัวตนจริงหรือไม่','กำลังพิมพ์สำเนาชุดที่ ๔ เพื่อเก็บในลิ้นชักที่ไม่มีใครเปิด'];
+
+const FALLBACK=[
+{ROUTE:'ฟิสิกส์ย้อนหลัง|เอนโทรปี|แผนกที่ไม่มีอยู่จริง',DEPT:'แผนกฟิสิกส์ย้อนหลัง',
+ VERDICT:'จากการตรวจสอบพบว่า ความเป็นจริงฉบับปัจจุบันได้ผ่านการอนุมัติไปแล้วเมื่อ ๑๓,๘๐๐ ล้านปีก่อน และมิได้เปิดช่องให้แก้ไขย้อนหลัง อนึ่ง เจ้าหน้าที่ผู้ลงนามในครั้งนั้นได้กลายเป็นฝุ่นดาวไปเรียบร้อยแล้ว จึงไม่อาจติดต่อเพื่อขอความเห็นเพิ่มเติมได้',
+ LAW:'มาตรา ๔ วรรค ๗ แห่งพระราชบัญญัติเอนโทรปี พ.ศ. ∞',FEE:'ความทรงจำวัยเด็ก ๑ ชิ้น (ไม่คืนให้ในทุกกรณี)',
+ RETRY:'๔,๐๐๐ ปี นับจากวันที่ท่านลืมเรื่องนี้ไปแล้ว',NOTE:'หากไม่พอใจผลการพิจารณา กรุณายื่นร้องเรียนต่อสำนักงานเดิม'},
+{ROUTE:'ตรวจสอบสิทธิ์|เอนโทรปี|ใต้ดินชั้น -๗',DEPT:'กองเอนโทรปีและงานสารบรรณ',
+ VERDICT:'คำร้องของท่านมีเหตุผลมากเกินกว่าเพดานที่ระบบราชการนี้รองรับได้ การอนุมัติจึงอาจก่อให้เกิดความคาดหวังต่อหน่วยงานในระยะยาว ซึ่งขัดต่อนโยบายหลักของสำนักงานอย่างร้ายแรง',
+ LAW:'ข้อบังคับที่ ๙ ว่าด้วยการรักษาระดับความไม่แน่นอนขั้นต่ำ',FEE:'ชื่อเล่นของท่าน ๑ ชื่อ (คนรู้จักจะลืมภายใน ๗ วัน)',
+ RETRY:'เมื่อดวงอาทิตย์ดับ หรือวันอังคารหน้า แล้วแต่ว่าอะไรมาก่อน',NOTE:'กรุณาอย่าถามถึงความคืบหน้า เพราะจะทำให้ช้าลง'},
+{ROUTE:'กฎแห่งกรรม|แผนกที่ไม่มีอยู่จริง|ใต้ดินชั้น -๗',DEPT:'ฝ่ายกฎแห่งกรรม (สาขาย่อยที่ ๓)',
+ VERDICT:'ตรวจสอบพบว่าเรื่องนี้อยู่นอกเขตอำนาจของสำนักงาน แต่ก็อยู่นอกเขตอำนาจของทุกสำนักงานเช่นกัน เพื่อความเป็นระเบียบเรียบร้อย เจ้าหน้าที่จึงขอปฏิเสธไว้ก่อน แล้วค่อยหาเหตุผลประกอบในภายหลัง',
+ LAW:'หนังสือเวียนที่ ๐๐๐๑/ว๙๙๙ ลงวันที่ที่ยังมาไม่ถึง',FEE:'ความสามารถในการผิวปาก (ถาวร)',
+ RETRY:'ในชาติหน้า ช่วงบ่ายสองโมงถึงบ่ายสองโมงครึ่ง',NOTE:'เอกสารฉบับนี้ไม่มีผลทางกฎหมาย และไม่มีผลทางอื่นด้วย'},
+{ROUTE:'เวลาและความเสียใจ|ฟิสิกส์ย้อนหลัง|เอนโทรปี',DEPT:'สำนักเวลาและความเสียใจ',
+ VERDICT:'คำร้องได้ถูกพิจารณาเรียบร้อยแล้วในอนาคต ผลออกมาว่าไม่อนุมัติ เจ้าหน้าที่จึงขอแจ้งผลล่วงหน้าเพื่อประหยัดเวลาของทุกฝ่าย ทั้งนี้ ท่านไม่จำเป็นต้องยื่นคำร้องนี้ตั้งแต่แรก แต่ก็สายเกินไปแล้ว',
+ LAW:'มาตรา ๑ แห่งพระราชกำหนดว่าด้วยเรื่องที่แก้ไม่ได้',FEE:'เวลา ๔ นาทีที่ท่านจะไม่ได้คืน',
+ RETRY:'เมื่อวานนี้ (หมดเขตแล้ว)',NOTE:'ขอบคุณที่ใช้บริการ กรุณาอย่ากลับมาอีก'}];
+
+const FALLBACK_OK=[
+{ROUTE:'ตรวจสอบสิทธิ์|กฎแห่งกรรม|แผนกที่ไม่มีอยู่จริง',DEPT:'สำนักอนุมัติโดยความผิดพลาด',
+ VERDICT:'ขอแสดงความยินดี คำร้องของท่านได้รับการอนุมัติแล้ว เนื่องจากเจ้าหน้าที่กดปุ่มผิด เพื่อรักษาความน่าเชื่อถือของสำนักงาน จึงจะไม่มีการแก้ไขคำสั่งนี้ ทั้งนี้ผลของการอนุมัติจะมีผลย้อนหลังไปยังบุคคลอื่นที่มิใช่ท่าน และท่านจะไม่ได้รับแจ้งว่าเป็นผู้ใด',
+ LAW:'มาตรา ๐ แห่งพระราชบัญญัติความผิดพลาดที่ถือเป็นที่สุด',FEE:'ท่านต้องรับผิดชอบผลกระทบทั้งหมดที่ตามมา',
+ RETRY:'ไม่จำเป็น และไม่แนะนำอย่างยิ่ง',NOTE:'สำนักงานขอปฏิเสธความรับผิดชอบทุกประการนับจากบรรทัดนี้'}];
+
+const screen=$('#screen'), out=$('#out'), lamps=[...document.querySelectorAll('.lamp')];
+
+/* ══════════ view: input ══════════ */
+function inputView(){
+  const left=qLeft();
+  screen.innerHTML=`
+    <span class="q">▸ กรุณาระบุเรื่องที่ท่านต้องการร้องเรียนต่อจักรวาล</span>
+    <textarea id="ta" maxlength="180" placeholder="เช่น ทำไมน้ำแข็งในแก้วละลายเร็วกว่าที่ควรจะเป็น"></textarea>
+    <div class="today"><b>ประกาศประจำวัน</b>${esc(DAY.n)} — ${esc(DAY.d)}</div>
+    <div class="disc">คำร้องของท่านจะถูกบันทึกเป็นดาวถาวรในความว่างเปล่าร่วม ซึ่งผู้ใช้คนอื่นเลื่อนเมาส์อ่านได้ · กรุณาอย่ากรอกข้อมูลส่วนตัว</div>
+    <div class="row">
+      <button class="btn" id="go"${left<=0?' disabled':''}>ยื่นคำร้อง</button>
+      <span class="quota">${Array.from({length:QUOTA},(_,i)=>`<i class="qd${i>=left?' spent':''}"></i>`).join('')}</span>
+      <span class="hint">${left>0
+        ?`โควต้าวันนี้เหลือ ${th(left)} เรื่อง · อัตราอนุมัติ ๐%`
+        :'เจ้าหน้าที่หมดเวลาราชการแล้ว กรุณากลับมาใหม่พรุ่งนี้'}</span>
+    </div>
+    <div class="chips" id="chips">${SAMPLES.map(x=>`<button class="chip">${esc(x)}</button>`).join('')}</div>`;
+  $('#chips').onclick=e=>{if(e.target.classList.contains('chip')){$('#ta').value=e.target.textContent;tone(920,.04)}};
+  $('#go').onclick=()=>submit(false);
+  if(left>0)$('#ta').focus();
+}
+
+/* ══════════ view: the file the bureau keeps on you ══════════ */
+function fileView(){
+  const days=Math.max(1,Math.ceil((Date.now()-(FILE.born||Date.now()))/864e5));
+  screen.innerHTML=`
+    <span class="q">▸ แฟ้มประวัติผู้ยื่น · เอกสารลับ ห้ามเปิดเผยต่อเจ้าตัว</span>
+    <div class="fpanel">
+      <div class="frow"><span>สถานะผู้ยื่น</span><b>${esc(rankOf(FILE.n))}</b></div>
+      <div class="frow"><span>คำร้องสะสม</span><b>${th(FILE.n)}</b></div>
+      <div class="frow"><span>ถูกปฏิเสธ</span><b>${th(FILE.rej)}</b></div>
+      <div class="frow"><span>อนุมัติโดยผิดปกติ</span><b>${th(FILE.ok)}</b></div>
+      <div class="frow"><span>อยู่ในสารบบมาแล้ว</span><b>${th(days)} วัน</b></div>
+      <div class="flog">${FILE.log.length
+        ? FILE.log.map(e=>`<div class="fe"><i>${esc(e.d.slice(5))}</i><s class="${e.ok?'ok':''}">${e.ok?'✓':'✕'}</s><span>${esc(e.t)}${e.a?` · อุทธรณ์ ${th(e.a)}`:''}</span></div>`).join('')
+        : '<div class="fe"><span>ยังไม่มีประวัติ สำนักงานกำลังเฝ้าดู</span></div>'}</div>
+    </div>
+    <button class="btn" id="fb">ปิดแฟ้ม</button>`;
+  $('#fb').onclick=inputView;
+}
+
+/* ══════════ streaming verdict engine ══════════
+   fields arrive line-by-line. ROUTE lands first, so the graph walks the
+   real path the model chose while VERDICT is still being written. */
+function mkStream(){return {buf:'',done:false,S:{},C:new Set()}}
+function reparse(st){
+  const lines=st.buf.split('\n');
+  lines.forEach((l,i)=>{
+    const m=/^@([A-Z]+)\|([\s\S]*)$/.exec(l);
+    if(!m)return;
+    st.S[m[1]]=m[2].trim();
+    if(i<lines.length-1||st.done) st.C.add(m[1]);
+  });
+}
+function useFallback(st,ok){
+  const f=pick(ok?FALLBACK_OK:FALLBACK);
+  Object.assign(st.S,f); Object.keys(f).forEach(k=>st.C.add(k)); st.done=true;
+}
+
+const APPEAL_TONE=['',
+ 'ยังคงสุภาพ แต่เน้นย้ำว่าเรื่องนี้ผ่านการพิจารณาไปเรียบร้อยแล้ว',
+ 'เริ่มรำคาญเล็กน้อย ใช้สำนวนราชการที่แสดงความอดทน เช่น "ขอเรียนย้ำอีกครั้งว่า"',
+ 'ประชดประชันอย่างสุภาพ เริ่มพาดพิงถึงภาระงานอันหนักหน่วงของเจ้าหน้าที่',
+ 'เจ้าหน้าที่เริ่มเสียการควบคุมทางอารมณ์ แต่ยังพยายามรักษาภาษาราชการไว้ อาจมีข้อความบ่นแทรกในวงเล็บ',
+ 'เจ้าหน้าที่เหนื่อยล้าจนเผลอพูดความจริงบางอย่างเกี่ยวกับจักรวาลที่ไม่ควรพูดออกมา แล้วรีบกลับเข้าสู่ภาษาราชการทันทีในประโยคสุดท้าย ราวกับไม่มีอะไรเกิดขึ้น'];
+
+const histOf=()=>FILE.log.slice(0,5).map(e=>`- ${e.d}: "${e.t}" (${e.ok?'อนุมัติ':'ปฏิเสธ'})`).join('\n');
+
+const PROMPT=(t,o)=>`คุณคือระบบพิจารณาคำร้องอัตโนมัติของ "สำนักงานรับเรื่องร้องเรียนจักรวาล" สังกัดกระทรวงความเป็นจริง
+${o.approve
+? `คำสั่งพิเศษ (เกิดขึ้นน้อยมาก): ครั้งนี้ให้ "อนุมัติ" คำร้อง แต่ต้องอนุมัติในแบบที่แย่ยิ่งกว่าการปฏิเสธ เช่น อนุมัติโดยมีเงื่อนไขน่าสยดสยอง อนุมัติผิดข้อ อนุมัติย้อนหลังให้คนอื่นแทน หรืออนุมัติแล้วเกิดผลข้างเคียงต่อจักรวาล ท่านต้องเขียนราวกับว่านี่เป็นข่าวดีอย่างยิ่ง`
+: `หน้าที่: ปฏิเสธคำร้องทุกฉบับเสมอ ด้วยภาษาราชการที่เคร่งขรึมจริงจังที่สุด แต่เหตุผลไร้สาระโดยสมบูรณ์`}
+กฎ: ห้ามขำ ห้ามใช้อีโมจิ ห้ามยอมรับว่าเรื่องนี้ไร้สาระ ห้ามหยาบคาย ห้ามพาดพิงบุคคลจริง ยิ่งจริงจังยิ่งดี
+
+คำร้องของประชาชน: "${String(t).replace(/"/g,"'").replace(/\n/g,' ')}"
+${o.hist?`
+แฟ้มประวัติของผู้ยื่นรายนี้ (สำนักงานเก็บไว้ถาวร):
+${o.hist}
+สถานะผู้ยื่น: ${o.rank}
+หากคำร้องใหม่เกี่ยวข้อง ขัดแย้ง หรือซ้ำรอยกับประวัติเดิม ให้อ้างถึงประวัตินั้นอย่างเย็นชาในคำวินิจฉัย เช่น ชี้ว่าผู้ยื่นแสดงรูปแบบพฤติกรรมที่น่ากังวล`:''}
+
+สภาพสำนักงานวันนี้: ${DAY.n}
+${DAY.p}
+${o.appeal?`
+นี่คือการอุทธรณ์ครั้งที่ ${th(o.appeal)} ของคำร้องเดิม ประชาชนไม่ยอมรับผลและยื่นซ้ำ
+คำวินิจฉัยเดิมของท่าน: "${(lastVerdict||'').slice(0,180)}"
+โทนเสียงที่ต้องใช้: ${APPEAL_TONE[o.appeal]||APPEAL_TONE[5]}
+ห้ามให้เหตุผลเดิมซ้ำ ต้องหาเหตุผลใหม่ที่ไร้สาระยิ่งกว่าเดิม และต้องอ้างถึงว่านี่คือการอุทธรณ์`:''}
+
+ตอบตามรูปแบบนี้เป๊ะๆ บรรทัดละ ๑ ฟิลด์ ห้ามมีข้อความอื่นนอกเหนือจากนี้ ห้ามใช้ markdown:
+@ROUTE|<แผนก>|<แผนก>|<แผนก>
+@DEPT|<ชื่อแผนกที่ตัดสิน คิดขึ้นเองให้ไร้สาระแต่ฟังดูเป็นทางการ>
+@VERDICT|<คำวินิจฉัย ๓-๔ ประโยค อ้างถึงคำร้องโดยตรง ภาษาราชการเคร่งขรึม เนื้อหาไร้สาระสิ้นดี เขียนติดกันบรรทัดเดียว ห้ามขึ้นบรรทัดใหม่>
+@LAW|<มาตรา/พ.ร.บ. ปลอมที่ฟังดูขลัง>
+@FEE|<ค่าธรรมเนียมที่ชำระด้วยของนามธรรม>
+@RETRY|<ระยะเวลายื่นใหม่ที่ยาวนานอย่างไร้เหตุผล>
+@NOTE|<หมายเหตุประชดประชัน ๑ บรรทัด>
+
+@ROUTE ต้องเลือก ๓ แผนกจากรายการนี้เท่านั้น คัดลอกชื่อให้ตรงเป๊ะทุกตัวอักษร:
+${PICKABLE.join('\n')}`;
+
+async function run(st,text,o){
+  const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),25000);
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,stream:true,
+        messages:[{role:"user",content:PROMPT(text,o)}]})
+    });
+    if(!res.ok) throw 0;
+    const ct=res.headers.get('content-type')||'';
+
+    if(res.body && ct.includes('event-stream')){          /* ── real streaming ── */
+      const rd=res.body.getReader(), dec=new TextDecoder(); let sse='';
+      while(true){
+        const {done,value}=await rd.read(); if(done)break;
+        sse+=dec.decode(value,{stream:true});
+        const parts=sse.split('\n'); sse=parts.pop();
+        for(const line of parts){
+          if(!line.startsWith('data:'))continue;
+          try{const j=JSON.parse(line.slice(5).trim());
+            if(j.type==='content_block_delta'&&j.delta&&j.delta.text){st.buf+=j.delta.text;reparse(st)}
+          }catch(e){}
+        }
+      }
+    }else{                                                /* ── no stream: pace it ── */
+      const d=await res.json();
+      const txt=d.content.map(c=>c.text||'').join('');
+      for(let i=0;i<txt.length;i+=3){st.buf+=txt.slice(i,i+3);reparse(st);await wait(9)}
+    }
+    if(!st.S.VERDICT) throw 0;
+  }catch(e){ if(!st.S.VERDICT) useFallback(st,o&&o.approve); }
+  finally{ clearTimeout(to); st.done=true; reparse(st); }
+}
+const need=async(st,k)=>{while(!st.C.has(k)&&!st.done)await wait(40);return st.S[k]||''};
+
+/* ══════════ view: routing graph ══════════ */
+async function graphView(st,ok){
+  screen.innerHTML=`
+    <span class="q">▸ กำลังส่งคำร้องเข้าสู่โครงข่ายราชการ</span>
+    <svg class="graph" viewBox="0 0 620 250">
+      <defs><filter id="glow" x="-70%" y="-70%" width="240%" height="240%">
+        <feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter></defs>
+      <g id="bg"></g><path id="path" class="gpath"></path><g id="nodes"></g>
+      <circle id="pkt" class="pkt" r="0"/>
+      <text class="glabel" x="8" y="14">โครงข่ายพิจารณา · ROUTING FABRIC</text>
+    </svg>
+    <div class="stat-line" id="msg"></div>`;
+
+  $('#bg').innerHTML=BG.map(([a,b])=>`<line class="gbg" x1="${N[a].x}" y1="${N[a].y}" x2="${N[b].x}" y2="${N[b].y}"/>`).join('');
+  $('#nodes').innerHTML=N.map((n,i)=>`<g class="gnode" id="n${i}">
+      <circle cx="${n.x}" cy="${n.y}" r="9"/>
+      <text x="${n.x}" y="${n.y+21}" text-anchor="middle">${n.c}</text></g>`).join('');
+
+  const msg=$('#msg'); let mi=0;
+  msg.textContent=STEPS[0];
+  const cyc=setInterval(()=>{
+    mi++; msg.textContent=STEPS[mi%STEPS.length];
+    lamps.forEach((l,k)=>{l.className='lamp'+(k===mi%4?' cos':'')});
+  },900);
+
+  const routeRaw=await need(st,'ROUTE');
+  clearInterval(cyc);
+
+  /* map the model's names onto real nodes; drop anything it invented */
+  let idx=routeRaw.split('|').map(s=>s.trim()).map(s=>N.findIndex(n=>n.k===s)).filter(i=>i>0&&i<8);
+  idx=[...new Set(idx)];
+  while(idx.length<3){const r=1+(Math.random()*7|0); if(!idx.includes(r))idx.push(r)}
+  if(DAY.force!==undefined&&!idx.slice(0,3).includes(DAY.force))idx[1]=DAY.force;
+  const seq=[0,...idx.slice(0,3),8];
+
+  const path=$('#path'), pkt=$('#pkt');
+  path.setAttribute('d','M '+seq.map(i=>`${N[i].x} ${N[i].y}`).join(' L '));
+  const L=path.getTotalLength();
+  path.style.strokeDasharray=L; path.style.strokeDashoffset=L;
+  pkt.setAttribute('r',3.4);
+  seq.forEach(i=>$('#n'+i).classList.add('live'));
+  $('#n'+seq[0]).classList.add('hit');
+
+  const dur=RM?200:2400, t0=performance.now();
+  let mark=0;
+  await new Promise(done=>{
+    (function step(now){
+      const p=Math.min(1,(now-t0)/dur), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      path.style.strokeDashoffset=L*(1-e);
+      const pt=path.getPointAtLength(L*e);
+      pkt.setAttribute('cx',pt.x); pkt.setAttribute('cy',pt.y);
+      const at=Math.floor(e*(seq.length-1)+.001);
+      if(at>mark&&at<seq.length){mark=at;$('#n'+seq[at]).classList.add('hit');
+        tone(420+mark*160,.09,'triangle',.05);
+        msg.innerHTML=`▸ ส่งต่อไปยัง <b>${esc(N[seq[at]].k)}</b>`}
+      p<1?requestAnimationFrame(step):done();
+    })(t0);
+  });
+  pkt.setAttribute('r',0);
+  $('#n8').classList.add('hit');
+  msg.innerHTML=`▸ ผลการพิจารณา: <b>${ok?'อนุมัติ (ผิดปกติ)':'ไม่อนุมัติ'}</b> · กำลังออกเอกสาร`;
+  lamps.forEach(l=>l.className='lamp on');
+  await wait(RM?60:450);
+}
+
+/* ══════════ view: printing ══════════ */
+async function printSlip(st,text,ok){
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  const M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  out.innerHTML='<div class="slip" id="slip"></div><div class="tear"></div>';
+  const slip=$('#slip'), slot=$('#slot');
+  slot.classList.add('hot');
+  slip.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});
+
+  const add=html=>{const e=document.createElement('div');e.className='ln';e.innerHTML=html;slip.appendChild(e);return e};
+  const feedLine=async html=>{add(html);tone(2300+Math.random()*400,.012,'square',.014);await wait(RM?0:42)};
+
+  await feedLine('<h1>สำนักงานรับเรื่องร้องเรียนจักรวาล</h1><div class="sub">BUREAU OF COSMIC COMPLAINTS</div>');
+  await feedLine('<div class="rule"></div>');
+  const slipNo='๗๗-ก/'+th(d.getFullYear()+543)+'/'+th(String(Math.random()*9e5+1e5|0));
+  const slipDate=th(d.getDate())+' '+M[d.getMonth()]+' '+th(d.getFullYear()+543)+' · '+th(p(d.getHours())+':'+p(d.getMinutes()))+' น.';
+  await feedLine(`<span class="k">เลขที่คำร้อง</span>  ${slipNo}`);
+  await feedLine(`<span class="k">วันที่รับเรื่อง</span>  ${slipDate}`);
+  await feedLine('<span class="k">ผู้ยื่น</span>  ประชาชนทั่วไป (ยืนยันตัวตนแล้วบางส่วน)');
+  await feedLine('<div class="rule"></div><span class="k">เรื่องที่ร้องเรียน</span>');
+  await feedLine(`<div class="quote">${esc(text)}</div>`);
+  await feedLine('<div class="rule"></div>');
+  await feedLine(`<span class="k">ส่งต่อไปยัง</span>  <span class="big">${esc(await need(st,'DEPT'))}</span>`);
+  await feedLine('<div class="rule"></div><span class="k">ผลการพิจารณา</span>');
+
+  /* the star: ink lands as the model writes. the printer stalls when it thinks. */
+  const v=add(''); v.classList.add('cur');
+  let i=0, tick=0;
+  while(true){
+    const s=st.S.VERDICT||'';
+    if(i<s.length){
+      i+=2; v.textContent=s.slice(0,i);
+      if(++tick%3===0)tone(2300+Math.random()*500,.01,'square',.011);
+      await wait(RM?0:17);
+    } else if(st.C.has('VERDICT')||st.done){ v.textContent=s; break }
+    else await wait(50);
+  }
+  v.classList.remove('cur');
+
+  await feedLine('<div class="rule"></div>');
+  await feedLine(`<span class="k">อ้างอิง</span>  ${esc(await need(st,'LAW'))}`);
+  await feedLine(`<span class="k">ค่าธรรมเนียม</span>  ${esc(await need(st,'FEE'))}`);
+  await feedLine(`<span class="k">ยื่นใหม่ได้ใน</span>  ${esc(await need(st,'RETRY'))}`);
+  await feedLine('<div class="rule"></div>');
+  await feedLine(`<span class="k">หมายเหตุ</span>  ${esc(await need(st,'NOTE'))}`);
+  await feedLine('<div class="rule"></div>');
+  await feedLine(`<span class="k">ประวัติผู้ยื่น</span>  ยื่นมาแล้ว ${th(FILE.n)} ครั้ง · ถูกปฏิเสธ ${th(FILE.rej)} ครั้ง`);
+  await feedLine(`<span class="k">สถานะผู้ยื่น</span>  <span class="big">${esc(rankOf(FILE.n))}</span>`);
+  await feedLine('<span class="k">ผู้อนุมัติ</span>  (ตำแหน่งว่างตั้งแต่ พ.ศ. ๒๔๙๘)');
+
+  slot.classList.remove('hot');
+  await wait(RM?0:330);
+  lastSlip={no:slipNo,date:slipDate,text,ok,dept:st.S.DEPT||'',verdict:st.S.VERDICT||'',
+    law:st.S.LAW||'',fee:st.S.FEE||'',retry:st.S.RETRY||'',note:st.S.NOTE||'',
+    n:FILE.n,rej:FILE.rej,rank:rankOf(FILE.n),appeal:appealLvl};
+
+  const box=document.createElement('div'); box.className='stampbox';
+  box.innerHTML=`<div class="stamp${ok?' ok':''}">${ok?'อนุมัติ':'ไม่อนุมัติ'}<small>${ok?'APPROVED':'REJECTED'} · ${th(p(d.getHours())+p(d.getMinutes()))}</small></div>`;
+  slip.appendChild(box);
+  if(ok){tone(300,.5,'sine',.1,900); tone(450,.5,'triangle',.05,1200)}
+  else{tone(170,.22,'sine',.17,38); tone(90,.3,'sawtooth',.05,30)}
+  slip.classList.add('shake');
+  await wait(520); slip.classList.remove('shake');
+}
+
+/* ══════════ orchestration ══════════ */
+let busy=false;
+
+async function submit(isAppeal){
+  if(busy)return; 
+  const text = isAppeal ? lastText : ($('#ta')?$('#ta').value.trim():'');
+  if(!text){ if($('#ta'))$('#ta').focus(); tone(180,.13,'sawtooth',.05); return }
+  if(qLeft()<=0){ inputView(); return }
+  busy=true;
+  appealLvl = isAppeal ? appealLvl+1 : 0;
+  lastText = text;
+  startDrone();
+  out.innerHTML='';
+
+  /* the bureaucracy is technically beatable — but only by being maximally annoying */
+  const ok = Math.random() < chance(appealLvl);
+  const hist = histOf();                 // snapshot BEFORE this complaint joins it
+
+  FILE.quota.used++; FILE.n++; ok?FILE.ok++:FILE.rej++;
+  paint();
+
+  const st=mkStream();
+  run(st,text,{appeal:appealLvl,approve:ok,hist,rank:rankOf(FILE.n)});
+  if(ok && !st.S.VERDICT){}              // fallback swap happens inside run()
+  await graphView(st,ok);
+  await printSlip(st,text,ok);
+
+  lastVerdict = st.S.VERDICT||'';
+  FILE.log.unshift({t:text,d:today(),a:appealLvl,ok});
+  FILE.log=FILE.log.slice(0,40);
+  saveFile();
+
+  if(!isAppeal){                          // one star per complaint, not per appeal
+    VOID.total=(VOID.total||0)+1;
+    VOID.stars=(VOID.stars||[]).concat([{t:text,d:Date.now()}]).slice(-120);
+    saveVoid(); addStar(text,true);
+  }
+  paint();
+  $('#tStaff').textContent=th(String(Math.random()*2|0));
+  busy=false;
+  endView(ok);
+}
+
+function slipText(){
+  const S=lastSlip; if(!S)return '';
+  const L='━━━━━━━━━━━━━━━━━━━━━';
+  return [L,
+   'สำนักงานรับเรื่องร้องเรียนจักรวาล',
+   'กระทรวงความเป็นจริง · แบบฟอร์ม ๗๗-ก',L,
+   'เลขที่คำร้อง  '+S.no,
+   'วันที่รับเรื่อง  '+S.date,
+   'สภาพสำนักงาน  '+DAY.n,'',
+   'เรื่องที่ร้องเรียน',
+   '  “'+S.text+'”'+(S.appeal?'  (อุทธรณ์ครั้งที่ '+th(S.appeal)+')':''),'',
+   'ส่งต่อไปยัง  '+S.dept,'',
+   'ผลการพิจารณา',
+   '  '+S.verdict,'',
+   'อ้างอิง  '+S.law,
+   'ค่าธรรมเนียม  '+S.fee,
+   'ยื่นใหม่ได้ใน  '+S.retry,'',
+   'หมายเหตุ  '+S.note,
+   'สถานะผู้ยื่น  '+S.rank+' (ยื่นมาแล้ว '+th(S.n)+' ครั้ง)',
+   'ผู้อนุมัติ  (ตำแหน่งว่างตั้งแต่ พ.ศ. ๒๔๙๘)',L,
+   '        【 '+(S.ok?'อ  นุ  มั  ติ':'ไ ม่  อ  นุ  มั  ติ')+' 】',L].join('\n');
+}
+async function copySlip(btn){
+  const t=slipText(); if(!t)return;
+  let done=false;
+  try{ await navigator.clipboard.writeText(t); done=true }catch(e){
+    try{ const a=document.createElement('textarea'); a.value=t;
+      a.style.cssText='position:fixed;opacity:0'; document.body.appendChild(a);
+      a.select(); done=document.execCommand('copy'); a.remove();
+    }catch(e2){}
+  }
+  btn.textContent = done ? 'คัดลอกแล้ว · สำเนาถูกต้อง' : 'สำนักงานไม่อาจออกสำเนาได้';
+  tone(done?1100:200,.07,'triangle',.05);
+  setTimeout(()=>{if($('#cp'))$('#cp').textContent='ขอสำเนาเอกสาร'},2200);
+}
+
+function endView(ok){
+  const left=qLeft();
+  const canAppeal = !ok && appealLvl<5 && left>0;
+  const nxt=chance(appealLvl+1);
+  screen.innerHTML=`
+    <span class="q">▸ การพิจารณาเสร็จสิ้น · ${ok?'อนุมัติ (อยู่ระหว่างตรวจสอบความผิดปกติ)':'ผลเป็นที่สิ้นสุด'}</span>
+    <div style="font-size:12px;line-height:1.85;color:var(--amber-mid);margin-bottom:15px">
+      ${ok
+        ? 'เอกสารอนุมัติถูกพิมพ์ออกแล้ว<br>สำนักงานได้เปิดการสอบสวนภายในเรื่องความผิดปกตินี้<br>สถิติอัตราการอนุมัติจะยังคงแสดงผลเป็น ๐.๐๐๐๐% ต่อไป<br>ท่านไม่เคยได้รับการอนุมัติ กรุณาอย่ากล่าวถึงเรื่องนี้อีก'
+        : `เอกสารถูกพิมพ์ออกทางช่องรับเอกสารด้านล่างแล้ว<br>สำเนาอีก ๓ ชุดถูกส่งไปยังหน่วยงานที่ไม่มีอยู่จริง<br>คำร้องถูกบันทึกลงแฟ้มประวัติของท่านอย่างถาวร${appealLvl?`<br>อุทธรณ์แล้ว ${th(appealLvl)} ครั้ง เจ้าหน้าที่เริ่มจดจำชื่อท่านได้`:''}`}
+    </div>
+    <div class="row">
+      ${canAppeal?`<button class="btn appeal" id="ap">ยื่นอุทธรณ์ ครั้งที่ ${th(appealLvl+1)}</button>`:''}
+      <button class="btn" id="again">${left<=0?'กลับหน้าแรก':'ยื่นคำร้องใหม่'}</button>
+      <button class="btn" id="cp" style="border-color:var(--amber-dim);font-weight:400">ขอสำเนาเอกสาร</button>
+      <span class="quota">${Array.from({length:QUOTA},(_,i)=>`<i class="qd${i>=left?' spent':''}"></i>`).join('')}</span>
+    </div>
+    ${canAppeal
+      ? `<div class="odds">สถิติภายในระบุว่าการอุทธรณ์ <s>ไม่ส่งผลใดๆ ต่อผลการพิจารณา</s><br>โอกาสอนุมัติของการอุทธรณ์ครั้งถัดไป: <b style="color:var(--cos)">${th((nxt*100).toFixed(0))}%</b> · ข้อมูลนี้รั่วไหลจากระบบภายในและไม่ควรถูกเปิดเผย</div>`
+      : (appealLvl>=5?'<div class="odds">คำร้องนี้ถึงที่สุดแล้ว ไม่มีชั้นอุทธรณ์เหลืออีก<br>เจ้าหน้าที่ขอความกรุณาให้ท่านเปลี่ยนเรื่อง</div>'
+      : (left<=0?'<div class="odds">โควต้าประจำวันหมดแล้ว สำนักงานเปิดทำการอีกครั้งในวันถัดไป</div>':''))}`;
+  const ap=$('#ap'); if(ap)ap.onclick=()=>submit(true);
+  $('#cp').onclick=e=>copySlip(e.target);
+  $('#again').onclick=()=>{out.innerHTML='';appealLvl=0;inputView();scrollTo({top:0,behavior:'smooth'})};
+  lamps.forEach((l,k)=>l.className='lamp'+(k===0?' on':''));
+}
+
+$('#fileBtn').onclick=()=>{ if(!busy){tone(760,.05);fileView()} };
+
+loadAll();
+</script>
+</body>
+</html>
